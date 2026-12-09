@@ -16,10 +16,17 @@ export const HomePage = ({onStart, onSurrender}: IHomePageProps) => {
     >(null);
 
     useEffect(() => {
-        if (flightFinished && fadeFinished) {
+        if (!fadeFinished) return;
+
+        if (selectedAction === 'surrender') {
+            onSurrender();
+            return;
+        }
+
+        if (selectedAction === 'start' && flightFinished) {
             onStart();
         }
-    }, [flightFinished, fadeFinished, onStart]);
+    }, [flightFinished, fadeFinished, onStart, selectedAction, onSurrender]);
 
     return (
         <main className={styles.page}>
@@ -62,7 +69,7 @@ export const HomePage = ({onStart, onSurrender}: IHomePageProps) => {
                             (selectedAction !== null && selectedAction !== 'surrender')
                         }
                         onBurnStart={() => setSelectedAction('surrender')}
-                        onBurned={onSurrender}
+                        onBurned={() => setIsFading(true)}
                     >
                         Сдаться
                     </ScrollButton>
