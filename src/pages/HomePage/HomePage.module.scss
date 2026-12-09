@@ -1,0 +1,20 @@
+.page {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 100vh;
+  background: #101923;
+  color: #fff;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+.scene {
+  height: 100vh;
+}
