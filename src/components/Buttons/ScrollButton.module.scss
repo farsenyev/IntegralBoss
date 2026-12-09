@@ -1,0 +1,243 @@
+.scrollButton {
+  position: relative;
+  width: 290px;
+  height: 66px;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+
+  transition: transform 0.25s ease;
+
+  &:hover:not(:disabled):not(.burning) {
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f4d99e;
+    outline-offset: 10px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.content {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.paper {
+  position: absolute;
+  inset: 3px 8px;
+
+  border: 1px solid #8e6539;
+
+  background:
+          radial-gradient(
+                          ellipse at center,
+                          #f2dea9 0%,
+                          #d8b77c 65%,
+                          #9c7042 100%
+          );
+
+  box-shadow:
+          0 8px 18px rgba(0, 0, 0, 0.45),
+          inset 0 0 18px rgba(96, 55, 24, 0.3);
+
+  // Скрученные края свитка
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    bottom: -6px;
+    width: 19px;
+
+    border-radius: 9px;
+    border: 1px solid #71502e;
+
+    background: linear-gradient(
+                    90deg,
+                    #694325,
+                    #c89b5b 30%,
+                    #efce90 55%,
+                    #8e6239 85%,
+                    #59391f
+    );
+
+    box-shadow: 2px 3px 7px rgba(0, 0, 0, 0.35);
+  }
+
+  &::before {
+    left: -10px;
+  }
+
+  &::after {
+    right: -10px;
+  }
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  color: #382719;
+  font-family: 'Comforter', cursive;
+  letter-spacing: 0.1em;
+  font-size: 26px;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.secondary {
+  .paper {
+    filter: brightness(0.82) saturate(0.75);
+  }
+}
+
+// Сгорание
+.burning {
+  pointer-events: none;
+
+  .content {
+    animation: consumePaper 1.4s linear forwards;
+  }
+}
+
+// Обугленная кромка с огненным свечением
+.burnEdge {
+  position: absolute;
+  z-index: 3;
+  top: -8px;
+  left: -6%;
+  width: 22px;
+  height: calc(100% + 16px);
+
+  pointer-events: none;
+
+  background: linear-gradient(
+                  90deg,
+                  rgba(24, 13, 9, 0.95),
+                  #622012 30%,
+                  #f46a1c 60%,
+                  #ffda79 80%,
+                  transparent
+  );
+
+  box-shadow:
+          0 0 12px #f46a1c,
+          0 0 24px rgba(255, 112, 23, 0.6);
+
+  filter: blur(2px);
+
+  animation: burnEdgeMove 1.4s linear forwards;
+}
+
+.spark {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+
+  background: #ffe28c;
+  box-shadow: 0 0 8px #ff8c2c;
+
+  animation: sparkFly 0.45s ease-out infinite;
+
+  &:nth-child(2) {
+    top: 25%;
+    animation-delay: 0.15s;
+  }
+
+  &:nth-child(3) {
+    top: 75%;
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes consumePaper {
+  0% {
+    clip-path: polygon(
+                    0% 0%, 100% 0%, 100% 100%, 0% 100%,
+                    0% 85%, 0% 70%, 0% 55%,
+                    0% 40%, 0% 25%, 0% 10%
+    );
+  }
+
+  35% {
+    clip-path: polygon(
+                    35% 0%, 100% 0%, 100% 100%, 34% 100%,
+                    38% 85%, 32% 70%, 37% 55%,
+                    31% 40%, 36% 25%, 33% 10%
+    );
+  }
+
+  70% {
+    clip-path: polygon(
+                    70% 0%, 100% 0%, 100% 100%, 72% 100%,
+                    67% 85%, 74% 70%, 69% 55%,
+                    73% 40%, 68% 25%, 71% 10%
+    );
+  }
+
+  100% {
+    clip-path: polygon(
+                    100% 0%, 100% 0%, 100% 100%, 100% 100%,
+                    100% 85%, 100% 70%, 100% 55%,
+                    100% 40%, 100% 25%, 100% 10%
+    );
+  }
+}
+
+@keyframes burnEdgeMove {
+  0% {
+    left: -6%;
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: 102%;
+    opacity: 0;
+  }
+}
+
+@keyframes sparkFly {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-24px, -28px) scale(0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burning .content,
+  .burnEdge {
+    animation-duration: 0.01s;
+  }
+
+  .spark {
+    animation: none;
+  }
+}

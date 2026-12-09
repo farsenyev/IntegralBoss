@@ -6,6 +6,9 @@ import {
     ARCH_OUTER_RADIUS,
 } from './gateGeometry';
 import { StoneBlocks } from './StoneBlocks';
+import {GateSnow} from "./GateSnow.tsx";
+import {GateIcicles} from "./GateIcicles.tsx";
+import {GateLantern} from "./GateLantern.tsx";
 
 const archShape = new Shape();
 const bottomY = -1.9;
@@ -61,8 +64,15 @@ export const StoneArch = () => {
                     roughness={0.95}
                 />
             </mesh>
+            {[-1.72, 1.72].map((x) => (
+                <group key={x} position={[x, 0.3,0.65]}>
+                    <GateLantern/>
+                </group>
+            ))}
 
-            <StoneBlocks />
+            <StoneBlocks/>
+            <GateSnow/>
+            <GateIcicles/>
         </group>
     );
 };

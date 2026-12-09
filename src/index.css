@@ -1,6 +1,17 @@
 * {
   box-sizing: border-box;
 }
+:root {
+  font-family: 'Comforter', cursive;
+  font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
 html,
 body,

@@ -1,4 +1,4 @@
 export interface IHomePageProps {
-    onStart?: () => void;
-    onSurrender?: () => void;
+    onStart: () => void;
+    onSurrender: () => void;
 }
