@@ -1,0 +1,91 @@
+
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background:
+          radial-gradient(
+                          ellipse at center,
+                          #190b0b 0%,
+                          #080608 55%,
+                          #030304 100%
+          );
+}
+
+.message {
+  position: relative;
+
+  margin: 0;
+  padding: 18px 24px;
+
+  color: #a33232;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 9.5vw, 140px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+
+  text-shadow:
+          0 0 15px rgba(130, 20, 20, 0.45),
+          0 0 45px rgba(90, 0, 0, 0.4);
+
+  animation: deathMessage 3.2s ease-in-out both;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+
+    background: linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(170, 45, 45, 0.6),
+                    transparent
+    );
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+}
+
+@keyframes deathMessage {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale(1.08);
+  }
+
+  22% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  72% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(5px);
+    transform: scale(0.98);
+  }
+}

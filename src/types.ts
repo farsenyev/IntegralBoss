@@ -1,1 +1,1 @@
-export type TScreen = 'game' | 'home' | 'defeat'
+export type TScreen = 'game' | 'home' | 'defeat' | 'deathIntro'

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import {HomePage} from "./pages/HomePage/HomePage.tsx";
 import type {TScreen} from "./types.ts";
+import {DefeatPage} from "./pages/DefeatPage/DefeatPage.tsx";
+import {YouDiedScreen} from "./components/YouDiedScreen/YouDiedScreen.tsx";
 
 export const App = () => {
   const [screen, setScreen] = useState<TScreen>('home');
@@ -10,10 +12,13 @@ export const App = () => {
   }
 
   if (screen === 'defeat') {
-    return <h1>Вы сдались! Босс победил 😈</h1>;
+    return <DefeatPage />
+  }
+  if (screen === 'deathIntro') {
+    return <YouDiedScreen onComplete={() => setScreen('defeat')} />
   }
   return (
-    <HomePage onStart={() => setScreen('game')} onSurrender={() => setScreen('defeat')}/>
+    <HomePage onStart={() => setScreen('game')} onSurrender={() => setScreen('deathIntro')}/>
   )
 }
 

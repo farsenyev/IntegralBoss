@@ -10,7 +10,7 @@ import {CameraController} from "./CameraController.tsx";
 import {CAMERA_CONFIG} from "./cameraConfig.ts";
 import {CameraFlyThrough} from "./CameraFlyThrough.tsx";
 
-export type IntroPhase = 'idle' | 'opening' | 'flying' | 'fading';;
+export type IntroPhase = 'idle' | 'opening' | 'flying' | 'fading';
 
 interface ICastleSceneProps {
     phase: IntroPhase;
@@ -64,6 +64,7 @@ export const CastleScene = ({phase, onGateOpened, onFlightComplete, onFadeStart}
             >
                 <DeadTree />
             </group>
+
         </Canvas>
     );
 }
