@@ -7,8 +7,8 @@ import { BossIdle } from './BossIdle';
 import { BossModel } from './BossModel';
 
 interface IBossHitProps {
-    hitId: number;
-    damage: number;
+    hitId?: number;
+    damage?: number;
 }
 
 const HIT_DURATION = 0.65;

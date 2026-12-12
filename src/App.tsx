@@ -33,11 +33,7 @@ export const App = () => {
   }
 
   return (
-      <GamePage
-          onDefeat={() => setScreen('deathIntro')}
-          onVictory={() => setScreen('victoryIntro')}
-      />
-    // <HomePage onStart={() => setScreen('game')} onSurrender={() => setScreen('deathIntro')}/>
+    <HomePage onStart={() => setScreen('game')} onSurrender={() => setScreen('deathIntro')}/>
   )
 }
 
