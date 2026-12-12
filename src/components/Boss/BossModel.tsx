@@ -5,9 +5,10 @@ import { Mesh } from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 import { BossCelebrate } from './BossCelebrate';
+import {BossFallPose} from "./BossFallPose.tsx";
 
 interface IBossModelProps {
-    animation?: 'idle' | 'celebrate';
+    animation?: 'idle' | 'celebrate' | 'fall';
 }
 
 export const BossModel = ({
@@ -35,6 +36,10 @@ export const BossModel = ({
 
             {animation === 'celebrate' && (
                 <BossCelebrate model={model} />
+            )}
+
+            {animation === 'fall' && (
+                <BossFallPose model={model} />
             )}
         </>
     );

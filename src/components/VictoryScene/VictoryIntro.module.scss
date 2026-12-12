@@ -1,0 +1,57 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  background: #030907;
+
+}
+
+.title {
+  margin: 0;
+
+  color: #72e59a;
+  font-family: Georgia, serif;
+  font-size: clamp(72px, 12vw, 180px);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+
+  text-shadow:
+          0 0 12px rgba(89, 255, 142, 0.8),
+          0 0 45px rgba(30, 190, 81, 0.65);
+
+  animation: titleAppear 3.2s ease-in-out both;
+}
+
+@keyframes titleAppear {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(6px);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .title {
+    animation: none;
+  }
+}

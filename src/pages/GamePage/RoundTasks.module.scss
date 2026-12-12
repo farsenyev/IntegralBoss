@@ -1,0 +1,400 @@
+
+.trigger {
+  position: absolute;
+  z-index: 8;
+  bottom: 24px;
+  left: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-width: 230px;
+  min-height: 52px;
+  padding: 10px 20px;
+
+  border: 1px solid #a68a58;
+  border-radius: 8px;
+
+  background: linear-gradient(
+                  145deg,
+                  rgba(51, 42, 31, 0.96),
+                  rgba(19, 26, 24, 0.96)
+  );
+
+  color: #e6ca94;
+  font: inherit;
+  font-size: 19px;
+
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.5);
+
+  cursor: pointer;
+
+  &:hover {
+    border-color: #e3c488;
+    background: #373020;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e6ca94;
+    outline-offset: 3px;
+  }
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: 0;
+
+  overflow-y: auto;
+
+  border: none;
+  background:
+          radial-gradient(
+                          ellipse at 50% 0,
+                          rgba(88, 70, 38, 0.2),
+                          transparent 60%
+          ),
+          #141b1a;
+
+  color: #f0e2c9;
+
+  &::backdrop {
+    background: #080e16;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 26px 4vw 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid rgba(221, 180, 108, 0.35);
+}
+
+.heading {
+  flex: 1;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #c9ab72;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  margin: 8px 0;
+
+  color: #f0d496;
+  font-size: clamp(32px, 3.2vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+
+  color: #bbb09d;
+  font-size: clamp(18px, 1.5vw, 24px);
+}
+
+.closeButton {
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+
+  border: 1px solid #746043;
+  border-radius: 8px;
+
+  background: #292b26;
+  color: #e6ca94;
+
+  font-size: 27px;
+
+  cursor: pointer;
+
+  &:hover {
+    background: #453b2e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #e6ca94;
+    outline-offset: 3px;
+  }
+}
+
+.instruction {
+  margin: 0;
+
+  color: #d3c7b5;
+  font-size: clamp(18px, 1.5vw, 23px);
+  text-align: center;
+}
+
+// Шесть заданий: 2 колонки × 3 строки
+
+.grid {
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(135px, 1fr));
+  gap: 16px;
+}
+
+.task {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  min-width: 0;
+  min-height: 135px;
+  padding: 18px 22px;
+
+  border: 1px solid rgba(206, 166, 97, 0.45);
+  border-radius: 10px;
+
+  background: linear-gradient(
+                  135deg,
+                  rgba(58, 48, 35, 0.65),
+                  rgba(25, 30, 27, 0.85)
+  );
+
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.15);
+}
+
+.variant {
+  color: #e4c487;
+  font-size: clamp(16px, 1.3vw, 21px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.mathDisplay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  color: #f6f0e4;
+  font-size: clamp(23px, 2.3vw, 38px);
+
+  :global(.katex-display) {
+    margin: 0;
+  }
+}
+
+.mathInline {
+  display: inline-block;
+  margin-left: 12px;
+
+  color: #f6f0e4;
+  font-size: 1.1em;
+}
+
+.note {
+  margin: 0;
+  color: #ab9f8c;
+  font-size: 16px;
+  text-align: center;
+}
+
+// Экран контратаки
+
+.counterattack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+
+  width: min(100%, 1100px);
+  margin: 0 auto;
+}
+
+.question {
+  margin: 8px 0;
+
+  color: #f2e7d4;
+  font-size: clamp(24px, 2.4vw, 39px);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  width: 100%;
+}
+
+.option {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+
+  min-height: 108px;
+  padding: 18px 24px;
+
+  border: 1px solid rgba(206, 166, 97, 0.45);
+  border-radius: 10px;
+
+  background: rgba(57, 48, 35, 0.4);
+}
+
+.optionLabel {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  border: 1px solid #b49a67;
+  border-radius: 50%;
+
+  color: #f0d496;
+  font-size: 28px;
+}
+
+.optionContent {
+  min-width: 0;
+
+  color: #eee3d2;
+  font-size: clamp(21px, 2vw, 32px);
+  line-height: 1.45;
+
+  .mathDisplay {
+    justify-content: flex-start;
+    font-size: clamp(23px, 2.1vw, 35px);
+  }
+}
+
+.answer {
+  width: 100%;
+  padding: 18px 24px;
+
+  border: 1px solid #559c68;
+  border-radius: 9px;
+
+  background: rgba(25, 83, 47, 0.25);
+
+  color: #b6f1c0;
+  font-size: clamp(21px, 1.8vw, 28px);
+
+  p {
+    margin: 12px 0 0;
+
+    color: #d6e5d6;
+    font-size: clamp(17px, 1.4vw, 22px);
+    line-height: 1.5;
+  }
+}
+
+.answerButton {
+  min-width: 260px;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 12px 20px;
+
+  border: 1px solid #c9a76f;
+  border-radius: 6px;
+
+  background: #3b3426;
+  color: #f0d496;
+
+  font: inherit;
+  font-size: 20px;
+
+  cursor: pointer;
+
+  &:hover {
+    background: #51432d;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f0d496;
+    outline-offset: 3px;
+  }
+}
+
+// Небольшие экраны
+
+@media (max-width: 760px) {
+  .trigger {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .inner {
+    padding: 18px 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .task {
+    min-height: 120px;
+  }
+
+  .header {
+    align-items: center;
+  }
+
+  .option {
+    gap: 12px;
+    padding: 14px;
+  }
+}
+
+@media (max-height: 650px) {
+  .inner {
+    gap: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .grid {
+    grid-template-rows: repeat(3, minmax(110px, 1fr));
+    gap: 10px;
+  }
+
+  .task {
+    min-height: 110px;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+}
