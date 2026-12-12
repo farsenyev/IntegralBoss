@@ -1,4 +1,5 @@
-import {BATTLE_CONFIG} from "./battleConfig.ts";
+
+import { BATTLE_CONFIG } from './battleConfig';
 
 export interface ITeamResult {
     teamId: number;
@@ -14,51 +15,59 @@ export interface ITeamDamage {
     total: number;
 }
 
+export interface IRoundDamage {
+    teams: ITeamDamage[];
+    total: number;
+}
+
+export interface ICounterattackResult {
+    defended: boolean;
+    healed: number;
+    damage: number;
+    nextHp: number;
+}
+
 export const calculateTeamDamage = (
     result: ITeamResult,
     round: number
 ): ITeamDamage => {
-    const { correct, partial, teamId } = result;
-
-    const { studentsPerTeam, damage } = BATTLE_CONFIG;
-
-    if (
-        !Number.isInteger(correct) ||
-        !Number.isInteger(partial) ||
-        correct < 0 ||
-        partial < 0 ||
-        correct + partial > studentsPerTeam
-    ) {
-        throw new Error(`Некорректные результаты команды ${teamId}`);
-    }
+    const {
+        studentsPerTeam,
+        damage,
+        critical,
+        shield,
+    } = BATTLE_CONFIG;
 
     const base =
-        correct * damage.correct +
-        partial * damage.partial;
+        result.correct * damage.correct +
+        result.partial * damage.partial;
 
-    const critical =
-        correct === studentsPerTeam
-            ? damage.criticalBonus
+    // Все участники команды решили правильно
+    const criticalDamage =
+        result.correct === studentsPerTeam
+            ? critical.damage
             : 0;
 
-    const shield =
-        round === 4 && correct >= 4
-            ? damage.shieldBonus
+    // Бонус щита только в четвёртом раунде
+    const shieldDamage =
+        round === shield.round &&
+        result.correct >= shield.requiredCorrect
+            ? shield.damage
             : 0;
 
     return {
-        teamId,
+        teamId: result.teamId,
         base,
-        critical,
-        shield,
-        total: base + critical + shield,
+        critical: criticalDamage,
+        shield: shieldDamage,
+        total: base + criticalDamage + shieldDamage,
     };
 };
 
 export const calculateRoundDamage = (
     results: ITeamResult[],
     round: number
-) => {
+): IRoundDamage => {
     const teams = results.map((result) =>
         calculateTeamDamage(result, round)
     );
@@ -68,31 +77,45 @@ export const calculateRoundDamage = (
         0
     );
 
-    return { teams, total };
+    return {
+        teams,
+        total,
+    };
 };
+
 
 export const calculateCounterattack = (
     currentHp: number,
     correctTeams: number
-) => {
-    if (
-        !Number.isInteger(correctTeams) ||
-        correctTeams < 0 ||
-        correctTeams > BATTLE_CONFIG.teams
-    ) {
-        throw new Error('Некорректное количество команд');
-    }
+): ICounterattackResult => {
+    const { maxHp, counterattack } = BATTLE_CONFIG;
 
-    const defended = correctTeams >= 7;
+    const defended =
+        correctTeams >= counterattack.requiredTeams;
 
-    const nextHp = defended
-        ? Math.max(0, currentHp - 100)
-        : Math.min(BATTLE_CONFIG.maxHp, currentHp + 150);
+    // Если победили студенты — наносим урон
+    const damage = defended
+        ? counterattack.damage
+        : 0;
+
+    // Если победил босс — восстанавливаем HP
+    const healed = defended
+        ? 0
+        : Math.min(
+            counterattack.heal,
+            maxHp - currentHp
+        );
+
+    const nextHp = Math.min(
+        maxHp,
+        Math.max(1, currentHp - damage + healed)
+    );
 
     return {
         defended,
-        damage: defended ? currentHp - nextHp : 0,
-        healed: defended ? 0 : nextHp - currentHp,
+        damage,
+        healed,
         nextHp,
     };
 };
+
