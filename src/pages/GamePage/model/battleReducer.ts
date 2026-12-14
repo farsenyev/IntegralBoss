@@ -134,6 +134,7 @@ export const battleReducer = (
             const lastRound =
                 state.round === BATTLE_CONFIG.rounds;
 
+            // TODO:  убрать это условие, но надо сделать минимум нужных раундов
             // До финала у босса остаётся минимум 1 HP.
             const hp = Math.max(
                 lastRound ? 0 : 1,

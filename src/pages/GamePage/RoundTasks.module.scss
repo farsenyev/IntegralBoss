@@ -398,3 +398,223 @@
     padding: 10px 16px;
   }
 }
+
+
+.viewSwitch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.viewButton {
+  min-width: 190px;
+  padding: 11px 22px;
+
+  border: 1px solid #796343;
+  border-radius: 7px;
+
+  background: #252b27;
+  color: #b7ad9d;
+
+  font: inherit;
+  font-size: 19px;
+
+  cursor: pointer;
+
+  &:hover {
+    color: #f0d496;
+    border-color: #b99a66;
+  }
+}
+
+.viewButtonActive {
+  border-color: #e2bd7a;
+  background: #4a3c28;
+  color: #f5dfb3;
+}
+
+.solutions {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-height: 0;
+}
+
+.variantTabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.variantTab {
+  display: grid;
+  place-items: center;
+
+  width: 66px;
+  height: 55px;
+
+  border: 1px solid #786344;
+  border-radius: 8px;
+
+  background: #272c27;
+  color: #ccb88f;
+
+  font: inherit;
+  font-size: 25px;
+
+  cursor: pointer;
+
+  &:hover {
+    border-color: #e2bd7a;
+    color: #f5dfb3;
+  }
+}
+
+.variantTabActive {
+  border-color: #e6c58e;
+  background: linear-gradient(
+                  135deg,
+                  #6e512e,
+                  #463421
+  );
+
+  color: #fff0c8;
+
+  box-shadow: 0 0 18px rgba(212, 164, 83, 0.2);
+}
+
+.solutionCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+
+  min-height: 350px;
+  padding: 24px 4vw;
+
+  border: 1px solid rgba(206, 166, 97, 0.5);
+  border-radius: 12px;
+
+  background: linear-gradient(
+                  140deg,
+                  rgba(54, 45, 33, 0.75),
+                  rgba(18, 30, 26, 0.9)
+  );
+}
+
+.solutionHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  color: #e2bd7a;
+  font-size: 19px;
+  letter-spacing: 0.12em;
+}
+
+.problem {
+  padding: 14px 0 22px;
+
+  border-bottom: 1px solid rgba(206, 166, 97, 0.25);
+
+  .mathDisplay {
+    font-size: clamp(26px, 2.7vw, 43px);
+  }
+}
+
+.solutionSteps {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.solutionStep {
+  min-width: 0;
+  padding: 6px 0;
+
+  color: #f6f0e4;
+
+  .mathDisplay {
+    font-size: clamp(24px, 2.45vw, 40px);
+  }
+
+  &:last-child {
+    color: #b8edc1;
+
+    .mathDisplay {
+      color: inherit;
+    }
+  }
+}
+
+.grading {
+  padding: 16px 24px;
+
+  border: 1px solid rgba(206, 166, 97, 0.3);
+  border-radius: 8px;
+
+  background: rgba(25, 30, 25, 0.75);
+
+  color: #d3c7b3;
+  font-size: clamp(15px, 1.2vw, 19px);
+  line-height: 1.45;
+
+  p {
+    margin: 4px 0;
+  }
+
+  strong {
+    color: #e2c58f;
+  }
+}
+
+.solutionIntro {
+  color: #c3d6c6;
+  margin-bottom: 10px !important;
+}
+
+@media (max-height: 800px) {
+  .solutions {
+    gap: 12px;
+  }
+
+  .solutionCard {
+    min-height: 290px;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .solutionSteps {
+    gap: 10px;
+  }
+
+  .grading {
+    padding: 10px 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .viewButton {
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .variantTab {
+    width: 48px;
+    height: 48px;
+  }
+
+  .solutionCard {
+    padding: 18px 12px;
+  }
+}
